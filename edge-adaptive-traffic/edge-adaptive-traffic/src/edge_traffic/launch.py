@@ -1,5 +1,6 @@
 """Universal One-Click Launcher for NEXUS-ITS Autonomous Traffic Management & Digital Twin."""
 import argparse
+import os
 import sys
 import threading
 import time
@@ -28,8 +29,8 @@ def open_browser(url: str, delay: float = 1.2):
 
 def main():
     p = argparse.ArgumentParser(description="NEXUS-ITS Autonomous Traffic System Launcher")
-    p.add_argument("--host", default="127.0.0.1", help="API host (default: 127.0.0.1)")
-    p.add_argument("--port", type=int, default=8000, help="API port (default: 8000)")
+    p.add_argument("--host", default=os.getenv("HOST", "127.0.0.1"), help="API host (default: 127.0.0.1)")
+    p.add_argument("--port", type=int, default=int(os.getenv("PORT", "8000")), help="API port (default: 8000)")
     p.add_argument("--no-browser", action="store_true", help="Do not open browser automatically")
     p.add_argument("--reload", action="store_true", help="Enable uvicorn hot reloading")
     a = p.parse_args()

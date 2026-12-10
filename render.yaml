@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: nexus-its
+    runtime: python
+    rootDir: edge-adaptive-traffic/edge-adaptive-traffic
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn edge_traffic.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
